@@ -17,9 +17,9 @@ jobs:
             runner: macos-latest
 
           - os: ubuntu26
-            runner: ubuntu-26
+            runner: ubuntu-26.04
           - os: ubuntu24
-            runner: ubuntu-24
+            runner: ubuntu-24.04
 
     runs-on: ${{ matrix.runner }}
 
