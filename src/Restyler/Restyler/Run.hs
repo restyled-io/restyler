@@ -347,8 +347,8 @@ dockerPullRestyler r@Restyler {..} = do
       when (rsIterNumber status > 0) $ do
         logWarn
           $ "Retrying docker-pull"
-          :# [ "attempt" .= rsIterNumber status
-             , "limit" .= retryLimit
+          :# [ "attempt" .= (show @Text (rsIterNumber status) <> "/" <> show @Text retryLimit)
+             , "cumulativeDelay" .= (show @Text (rsCumulativeDelay status) <> "ms")
              , "exitCode" .= i
              ]
 
