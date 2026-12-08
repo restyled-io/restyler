@@ -10,17 +10,21 @@ jobs:
   build:
     strategy:
       matrix:
-        os:
-          - linux
-          - darwin
-
         include:
           - os: linux
             runner: ubuntu-latest
           - os: darwin
             runner: macos-latest
 
+          - os: ubuntu26
+            runner: ubuntu-26
+          - os: ubuntu24
+            runner: ubuntu-24
+
     runs-on: ${{ matrix.runner }}
+
+    env:
+      OS: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v4
