@@ -338,7 +338,7 @@ dockerPullRestyler r@Restyler {..} = do
     ExitFailure i -> throw $ RestylerPullFailure r i
  where
   policy :: Monad m => RetryPolicyM m
-  policy = exponentialBackoff (1 * 1000000) <> limitRetries retryLimit
+  policy = exponentialBackoff (2 * 1000000) <> limitRetries retryLimit
 
   shouldRetry :: MonadLogger m => RetryStatus -> ExitCode -> m Bool
   shouldRetry status = \case
