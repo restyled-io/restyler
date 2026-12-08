@@ -99,8 +99,8 @@ jobs:
           - macos-latest
 
           # Regression tests for when latest moves
-          - ubuntu-26
-          - ubuntu-24
+          - ubuntu-26.04
+          - ubuntu-24.04
 
     runs-on: ${{ matrix.runner }}
 
