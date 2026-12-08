@@ -1,5 +1,8 @@
+# Override if tagging specifically as (e.g.) ubuntu24/26/etc
+OS := env("OS", `uname -s | tr '[:upper:]' '[:lower:]'`)
+
 install-root := `stack path --local-install-root`
-dist         := 'restyler-' + `uname -s | tr '[:upper:]' '[:lower:]'` + '-' + `uname -m`
+dist         := 'restyler-' + OS + '-' + `uname -m`
 ext          := 'tar.gz'
 
 headroom:
