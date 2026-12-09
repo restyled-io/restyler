@@ -65,7 +65,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
 
       - id: token
         uses: actions/create-github-app-token@v1
@@ -116,7 +116,7 @@ jobs:
       - name: Install mandoc
         run: sudo apt-get install -y mandoc
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: linux-binaries
       - run: |
