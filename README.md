@@ -4,10 +4,35 @@ The restyling process, as a CLI.
 
 ## Installation
 
-```console
-curl --proto '=https' --tlsv1.2 -sSf \
-  https://raw.githubusercontent.com/restyled-io/restyler/main/install | sudo sh
-```
+### GitHub Actions
+
+Use [restyled-io/actions/setup][setup-action].
+
+[setup-action]: https://github.com/restyled-io/actions/tree/main/setup
+
+### Binary
+
+1. Choose a [release][releases]
+1. Download and extract the appropriate `.tar.gz` asset
+1. Move the extracted `restyle` onto `$PATH`
+
+[releases]: https://github.com/restyled-io/restyler/releases
+
+### DotSlash
+
+1. Choose a [release][releases]
+1. Download the `restyle` [DotSlash][] asset
+1. Make it executable and move it onto `$PATH`
+
+[dotslash]: https://dotslash-cli.com/
+
+## Source Build
+
+1. Have a [Haskell Stack][stack] tool-chain
+1. Clone the repository
+1. Run `stack build --copy-bins`
+
+[stack]: https://docs.haskellstack.org/en/stable/
 
 ## Usage
 
