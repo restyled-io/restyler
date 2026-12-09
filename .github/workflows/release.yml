@@ -103,12 +103,6 @@ jobs:
 
       - uses: actions/download-artifact@v8
 
-      - id: token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ vars.AUTOMATION_APP_ID }}
-          private-key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
-
       - id: release
         uses: cycjimmy/semantic-release-action@v4
         with:
@@ -116,7 +110,7 @@ jobs:
             conventional-changelog-conventionalcommits@9
         env:
           FORCE_COLOR: 1
-          GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          GITHUB_TOKEN: ${{ github.token }}
     outputs:
       tag: ${{ steps.release.outputs.new_release_git_tag }}
 
