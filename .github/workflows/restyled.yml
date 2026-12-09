@@ -11,7 +11,7 @@ jobs:
   restyled:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: restyled-io/actions/setup@v4
       - uses: restyled-io/actions/run@v4
         with:

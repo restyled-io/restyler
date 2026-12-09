@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Use dry-run to get computed release
       - id: release
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -97,7 +97,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./install -t '${{ needs.release.outputs.tag }}'
       - run: restyle --version
       - run: restyle --help
@@ -124,7 +124,7 @@ jobs:
           mkdir -p ./bin
           sudo mv -v restyler-*/restyle /usr/local/bin
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             doc
