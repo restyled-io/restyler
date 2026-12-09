@@ -82,9 +82,6 @@ executables:
   restyle:
     main: Main.hs
     source-dirs: app
-    ld-options:
-      - -static
-      - -pthread
     ghc-options:
       - -Wall
       - -threaded
@@ -93,6 +90,11 @@ executables:
     dependencies:
       - aeson
       - restyler
+    when:
+      - condition: flag(static)
+        ld-options:
+          - -static
+          - -pthread
 
 tests:
   test:
@@ -116,3 +118,11 @@ tests:
       - text
       - unliftio
       - yaml
+
+flags:
+  static:
+    description: >-
+      When building the restyle executable, pass the -static and -pthread flags
+      to the linker used by GHC.
+    manual: true
+    default: false

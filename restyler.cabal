@@ -11,6 +11,11 @@ build-type:     Simple
 extra-source-files:
     doc/restyle.1.template
 
+flag static
+  description: When building the restyle executable, pass the -static and -pthread flags to the linker used by GHC.
+  manual: True
+  default: False
+
 library
   exposed-modules:
       Restyler.AnnotatedException
@@ -143,12 +148,13 @@ executable restyle
       QuasiQuotes
       TypeFamilies
   ghc-options: -fwrite-ide-info -Weverything -Wno-all-missed-specialisations -Wno-missed-specialisations -Wno-missing-import-lists -Wno-missing-kind-signatures -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations -Wno-missing-safe-haskell-mode -Wno-prepositive-qualified-module -Wno-unsafe -Wall -threaded -rtsopts -with-rtsopts=-N
-  ld-options: -static -pthread
   build-depends:
       aeson
     , base
     , restyler
   default-language: GHC2021
+  if flag(static)
+    ld-options: -static -pthread
 
 test-suite test
   type: exitcode-stdio-1.0
