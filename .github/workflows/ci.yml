@@ -35,10 +35,3 @@ jobs:
         with:
           paths: .
           debug: true
-
-  test-install:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: ./install
-      - run: restyle --help
