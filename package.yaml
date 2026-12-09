@@ -83,6 +83,9 @@ executables:
   restyle:
     main: Main.hs
     source-dirs: app
+    ld-options:
+      - -static
+      - -pthread
     ghc-options:
       - -Wall
       - -threaded

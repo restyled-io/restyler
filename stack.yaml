@@ -7,3 +7,8 @@ extra-deps:
 allow-newer: true
 allow-newer-deps:
   - uuid-types
+
+# https://docs.haskellstack.org/en/stable/faq/#stack-build-related
+docker:
+  enable: false
+  repo: quay.io/benz0li/ghc-musl:9.8.4 # must match resolver
