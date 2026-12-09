@@ -151,7 +151,7 @@ jobs:
           mkdir -p _site/man-pages
           cp -v doc/*.css doc/*.html _site/man-pages/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
