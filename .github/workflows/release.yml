@@ -6,6 +6,10 @@ on:
       - main
       - rc/*
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  queue: max
+
 jobs:
   build:
     strategy:
