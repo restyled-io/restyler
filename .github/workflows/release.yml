@@ -68,8 +68,9 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
-      - uses: actions/checkout@v7
-      - run: ./install -t '${{ needs.release.outputs.tag }}'
+      - uses: restyled-io/actions/setup@v4
+        with:
+          tag: ${{ needs.release.outputs.tag }}
       - run: restyle --version
       - run: restyle --help
 
