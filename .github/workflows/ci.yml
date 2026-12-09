@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: binaries
+          name: linux-binaries
       - run: |
           tar xzf restyler-*.tar.gz
           mkdir -p ./bin
