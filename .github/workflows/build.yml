@@ -58,13 +58,14 @@ jobs:
       - id: asset
         name: Determine asset path
         run: |
-          os=$(uname -s | tr '[:upper:]' '[:lower:]')
           arch=$(uname -m)
 
           {
-            printf 'name=restyler-%s-%s\n' "$os" "$arch"
-            printf 'path=restyler-%s-%s.tar.gz\n' "$os" "$arch"
+            printf 'name=restyler-%s-%s\n' "$OS" "$arch"
+            printf 'path=restyler-%s-%s.tar.gz\n' "$OS" "$arch"
           } >> "$GITHUB_OUTPUT"
+        env:
+          OS: ${{ inputs.os }}
 
       - id: stack
         name: Build
