@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    uses: .github/workflows/build.yml
+    uses: ./.github/workflows/build.yml
     with:
       os: linux
       runner: ubuntu-latest

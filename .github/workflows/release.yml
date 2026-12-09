@@ -20,7 +20,7 @@ jobs:
           - os: darwin
             runner: macos-latest
 
-    uses: .github/workflows/build.yml
+    uses: ./.github/workflows/build.yml
     with:
       os: matrix.os
       runner: matrix.runner
