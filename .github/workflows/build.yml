@@ -1,0 +1,89 @@
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        type: string
+        description: "OS label, e.g. linux"
+        required: true
+      runner:
+        type: string
+        description: "GitHub runner to use"
+        required: true
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - id: release
+        name: Dry-run release to compute version
+        uses: cycjimmy/semantic-release-action@v8
+        with:
+          dry_run: true
+          extra_plugins: |
+            conventional-changelog-conventionalcommits@9
+        env:
+          FORCE_COLOR: 1
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - if: ${{ steps.release.outputs.new_release_published == 'true' }}
+        name: Update package.yaml (for --version)
+        run: |
+          new_version=$EPOCH.$MAJOR.$MINOR.$PATCH
+          yq -i ".version = \"$new_version\"" package.yaml
+        env:
+          EPOCH: 0
+          MAJOR: ${{ steps.release.outputs.new_release_major_version }}
+          MINOR: ${{ steps.release.outputs.new_release_minor_version }}
+          PATCH: ${{ steps.release.outputs.new_release_patch_version }}
+
+      - if: ${{ inputs.os == 'linux' }}
+        name: Prep for static linux build
+        run: |
+          mkdir -p ~/.stack
+          touch ~/.stack/config.yaml
+          cat > ~/.stack/config.yaml <<EOF
+          extra-include-dirs:
+            - /usr/include
+          extra-lib-dirs:
+            - /lib
+            - /usr/lib
+          EOF
+
+      - id: asset
+        name: Determine asset path
+        run: |
+          os=$(uname -s | tr '[:upper:]' '[:lower:]')
+          arch=$(uname -m)
+
+          {
+            printf 'name=restyler-%s-%s\n' "$os" "$arch"
+            printf 'path=restyler-%s-%s.tar.gz\n' "$os" "$arch"
+          } >> "$GITHUB_OUTPUT"
+
+      - id: stack
+        name: Build
+        uses: freckle/stack-action@v5
+        with:
+          cache-prefix: v0
+          stack-build-arguments: |
+            --pedantic
+            ${{ github.ref_name != 'main' && '--fast' || '' }}
+            ${{ inputs.os == 'linux' && '--docker --system-ghc --no-install-ghc' || '' }}
+            --copy-bins
+            --local-bin-path '${{ steps.asset.outputs.name }}'
+
+      - name: Compress asset
+        run: tar czf '${{ steps.asset.outputs.path }}' '${{ steps.asset.outputs.name }}'
+
+      - name: Upload asset
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.os }}-binaries
+          path: ${{ steps.asset.outputs.path }}
+          if-no-files-found: error
