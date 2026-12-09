@@ -4,11 +4,11 @@
       "platforms": {
         "linux-x86_64": {
           "regex": "^restyler-linux-",
-          "path": "bin/restyle"
+          "path": "restyler-linux-x86_64/restyle"
         },
         "macos-x86_64": {
           "regex": "^restyler-darwin-",
-          "path": "bin/restyle"
+          "path": "restyler-darwin-x86_64/restyle"
         }
       }
     }
