@@ -87,7 +87,6 @@ jobs:
 
       - name: Upload asset
         uses: actions/upload-artifact@v7
->>>>>>> bf4daa7 (fix(release): build linux binary statically)
         with:
           name: ${{ matrix.os }}-binaries
           path: ${{ steps.asset.outputs.path }}
