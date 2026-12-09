@@ -80,7 +80,7 @@ jobs:
           stack-build-arguments: |
             --pedantic
             ${{ github.ref_name != 'main' && '--fast' || '' }}
-            ${{ inputs.os == 'linux' && '--docker --system-ghc --no-install-ghc' || '' }}
+            ${{ inputs.os == 'linux' && '--docker --system-ghc --no-install-ghc --flag restyler:static' || '' }}
             --copy-bins
             --local-bin-path '${{ steps.asset.outputs.name }}'
 
