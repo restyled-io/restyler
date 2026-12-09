@@ -127,3 +127,9 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  dotslash:
+    needs: [release]
+    uses: ./.github/workflows/dotslash.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}

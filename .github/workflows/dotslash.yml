@@ -1,23 +1,30 @@
 name: DotSlash
 
 on:
-  release:
-    types: [published]
+  # Called from release.yml for new releases
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        description: "Existing release tag to publish to"
+        required: true
 
+  # Manually trigger for old releases
   workflow_dispatch:
     inputs:
-      tag_name:
+      tag:
         type: string
-        description: "An existing, released tag to target"
+        description: "Existing release tag to publish to"
         required: true
 
 jobs:
-  generate:
+  dotslash:
     runs-on: ubuntu-latest
     steps:
-      - uses: facebook/dotslash-publish-release@v1
+      - name: Add DotSlash executable
+        uses: facebook/dotslash-publish-release@v1
         with:
-          tag: ${{ github.event.release.tag_name || inputs.tag_name }}
+          tag: ${{ inputs.tag }}
           config: .github/workflows/dotslash-config.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
