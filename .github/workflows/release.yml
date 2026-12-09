@@ -22,8 +22,8 @@ jobs:
 
     uses: ./.github/workflows/build.yml
     with:
-      os: matrix.os
-      runner: matrix.runner
+      os: ${{ matrix.os }}
+      runner: ${{ matrix.runner }}
 
   release:
     runs-on: ubuntu-latest
