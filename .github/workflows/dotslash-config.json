@@ -1,0 +1,16 @@
+{
+  "outputs": {
+    "restyle": {
+      "platforms": {
+        "linux-x86_64": {
+          "regex": "^restyler-linux-",
+          "path": "bin/restyle"
+        },
+        "macos-x86_64": {
+          "regex": "^restyler-darwin-",
+          "path": "bin/restyle"
+        }
+      }
+    }
+  }
+}
