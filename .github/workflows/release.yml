@@ -28,6 +28,7 @@ jobs:
     with:
       os: ${{ matrix.os }}
       runner: ${{ matrix.runner }}
+      bump-version: true
 
   release:
     runs-on: ubuntu-latest
