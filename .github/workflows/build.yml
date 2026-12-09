@@ -6,11 +6,11 @@ on:
       os:
         type: string
         description: "OS label, e.g. linux"
-        required: true
+        default: linux
       runner:
         type: string
         description: "GitHub runner to use"
-        required: true
+        default: ubuntu-latest
 
 jobs:
   build:
