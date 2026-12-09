@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
 
-  # Needed to ensure caches are built future PRs
+  # Needed to ensure caches are built for future PRs
   push:
     branches:
       - main
