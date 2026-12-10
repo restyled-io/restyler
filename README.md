@@ -26,7 +26,7 @@ Use [restyled-io/actions/setup][setup-action].
 
 [dotslash]: https://dotslash-cli.com/
 
-## Source Build
+### From Source
 
 1. Have a [Haskell Stack][stack] tool-chain
 1. Clone the repository
