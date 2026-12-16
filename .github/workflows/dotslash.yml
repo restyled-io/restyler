@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Add DotSlash executable
-        uses: facebook/dotslash-publish-release@v1
+        uses: facebook/dotslash-publish-release@v2
         with:
           tag: ${{ inputs.tag }}
           config: .github/workflows/dotslash-config.json
